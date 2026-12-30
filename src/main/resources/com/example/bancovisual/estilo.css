@@ -1,0 +1,88 @@
+.root {
+    -fx-background-color: #121212;
+}
+
+.botao-saque {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: black;
+    -fx-background-radius: 8;
+}
+
+.botao-saque:hover {
+    -fx-background-color: #c0392b;
+}
+
+.botao-depositar {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: black;
+    -fx-background-radius: 8;
+}
+
+.botao-depositar:hover {
+    -fx-background-color: #27ae60;
+}
+
+.botao-excluir {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: black;
+    -fx-background-radius: 8;
+}
+
+.botao-excluir:hover {
+    -fx-background-color: #c0392b;
+}
+
+.botao-criar-conta, .botao-voltar-login {
+    -fx-background-color: #3498db;
+    -fx-text-fill: black;
+    -fx-background-radius: 8;
+}
+
+.button:hover {
+    -fx-cursor: hand;
+}
+
+.text-field {
+    -fx-background-color: #1e1e1e;
+    -fx-text-fill: white;
+    -fx-border-color: #333333;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-prompt-text-fill: #666666;
+}
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #333333;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #252525;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #252525;
+    -fx-border-color: #333333;
+    -fx-border-width: 0 1 1 0;
+}
+
+.table-view .column-header .label{
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #cccccc;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #1a1a1a;
+}
+.table-row-cell:even {
+    -fx-background-color: #1e1e1e;
+}
+
+.label {
+    -fx-text-fill: white;
+}
