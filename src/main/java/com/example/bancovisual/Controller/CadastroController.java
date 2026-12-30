@@ -23,10 +23,10 @@ public class CadastroController {
     @FXML
     public void botaoCriarContaClicado() {
 
-        String titularDigitado = campoTitularCriar.getText();
+        String titularDigitado = campoTitularCriar.getText().trim();
         String loginDigitado = campoLoginCriar.getText();
         String senhaDigitada = campoSenhaCriar.getText();
-        String idadeDigitada = campoIdadeCriar.getText();
+        String idadeDigitada = campoIdadeCriar.getText().trim();
 
         int idadeValida;
 
@@ -47,28 +47,22 @@ public class CadastroController {
             return;
         }
 
-        if (!loginDigitado.contains("@") || loginDigitado.length() < 15) {
-            AlertaUtil.mostrarAlerta(Alert.AlertType.WARNING, "Erro", "O email/login deve conter '@' e mais de 15 caracteres!");
+        String email = loginDigitado.trim();
+        String regexEmail = "^[A-Za-z0-9+_.-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,}$";
+        if (!email.matches(regexEmail) || email.length() > 50) {
+            AlertaUtil.mostrarAlerta(Alert.AlertType.WARNING, "Erro", "Digite um e-mail válido! (ex.: nome@email.com, máximo de 50 caracteres)!");
             return;
         }
 
-        boolean criacaoAprovada = dao.cadastrarUsuario(titularDigitado, loginDigitado, senhaDigitada, idadeValida);
+        String resultado = dao.cadastrarUsuario(titularDigitado, email, senhaDigitada, idadeValida);
 
-        if (criacaoAprovada) {
-
+        if (resultado.equals("OK")) {
             AlertaUtil.mostrarAlerta(Alert.AlertType.INFORMATION, "Conta Criada!", "Sua conta foi criada, já é possível realizar o login!");
-            try {
-                FXMLLoader carregador = new FXMLLoader(getClass().getResource("/com/example/bancovisual/hello-view.fxml"));
-                Scene cenaLogin = new Scene(carregador.load(), HelloApplication.LARGURA_TELA, HelloApplication.ALTURA_TELA);
-
-                Stage janelaAtual = (Stage) campoTitularCriar.getScene().getWindow();
-                janelaAtual.setScene(cenaLogin);
-                janelaAtual.setTitle("BANCO VISUAL - Login");
-
-            } catch (Exception erro) {
-                erro.printStackTrace();
-                AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Erro ao voltar para tela de login!");
-            }
+            botaoVoltarLoginClicado();
+        } else if (resultado.equals("DUPLICADO")) {
+            AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "E-mail já cadastrado!", "Já existe uma conta utilizando este e-mail. Tente fazer login ou use outro!");
+        } else {
+            AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Erro no cadastro", "Tente Novamente!");
         }
     }
 

@@ -58,7 +58,7 @@ public class DashboardController {
                     AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Transação Negada!", "Saldo insuficiente para saque!");
                 }
             } else {
-                AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Transação Negada", "Não é possível sacar valores negativos!");
+                AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Transação Negada", "Não é possível sacar valores negativos ou nulos!");
             }
         } catch (Exception erro) {
             AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Digite apenas valores númericos na área de transferências!");
@@ -83,7 +83,7 @@ public class DashboardController {
                     AlertaUtil.mostrarAlerta(Alert.AlertType.INFORMATION, "Depósito", "Depósito de R$" + valorDigitado + " realizado com sucesso!");
                 }
             } else {
-                AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Transação Negada!", "Não é possível depositar valores negativos!");
+                AlertaUtil.mostrarAlerta(Alert.AlertType.ERROR, "Transação Negada!", "Não é possível depositar valores negativos ou nulos!");
             }
 
         } catch (Exception erro) {

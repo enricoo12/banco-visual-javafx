@@ -9,7 +9,7 @@ import com.example.bancovisual.Model.Transacao;
 
 public class BancoDao {
 
-    public boolean cadastrarUsuario(String titular, String usuario, String senha, int idade) {
+    public String cadastrarUsuario(String titular, String usuario, String senha, int idade) {
         String sql = "INSERT INTO contas (titular, usuario, senha, idade) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = Conexao.conectar();
@@ -23,15 +23,19 @@ public class BancoDao {
             int linhasAfetadas = stmt.executeUpdate();
             if (linhasAfetadas > 0) {
                System.out.println("Informacoes gravadas com sucesso!");
-               return true;
+               return "OK";
             } else {
                 System.out.println("Erro ao gravar informacoes no banco!");
-                return false;
+                return "ERRO";
             }
         } catch (SQLException erro) {
-            System.out.println("Erro ao inserir informacoes no banco de dados! " + erro.getMessage());
+            if (erro.getErrorCode() == 1062) {
+                System.out.println("E-mail já cadastrado: " + usuario);
+                return "DUPLICADO";
+            }
+            System.out.println("Erro ao inserir informações no banco de dados! " + erro.getMessage());
+            return "ERRO";
         }
-        return false;
     }
 
     public Conta loginUsuario(String usuario, String senha) {
